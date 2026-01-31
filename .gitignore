@@ -1,0 +1,10 @@
+/scripts
+.backend.env
+.postgres.env
+.mongo.env
+.rabbitmq.env
+.minio.env
+prometheus.yml
+/db-data
+.idea
+/bench

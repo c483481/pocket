@@ -1,0 +1,43 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+    content: ["./index.html", "./src/**/*.{js,ts,jsx,tsx}"],
+    darkMode: "selector",
+    theme: {
+        extend: {
+            fontFamily: {
+                inter: ["'Inter'", "sans-serif"],
+            },
+            colors: {
+                "light-primary-blue": "#146DA7",
+                "light-primary-blue-hover": "#165E8D",
+                "light-primary-green": "#99CC67",
+                "light-primary-green-hover": "#8CCB4D",
+                "light-black": "#030712",
+                "light-black-hover": "#111827",
+                "light-gray": "#E5E7EB",
+                "light-gray-hover": "#D1D5DB",
+                "light-white": "#F9FAFB",
+                "light-white-hover": "#F3F4F6",
+                "light-danger": "#B14347",
+                "light-danger-hover": "#9F3C40",
+                "light-warning": "#EAB308",
+                "light-warning-hover": "#CA970C",
+                "dark-primary-blue": "#177DBF",
+                "dark-primary-blue-hover": "#1A8CD6",
+                "dark-primary-green": "#4C7A1F",
+                "dark-primary-green-hover": "#598F24",
+                "dark-black": "#F9FAFB",
+                "dark-black-hover": "#F3F4F6",
+                "dark-gray": "#4B5563",
+                "dark-gray-hover": "#6B7280",
+                "dark-white": "#1F2937",
+                "dark-white-hover": "#374151",
+                "dark-danger": "#B83D42",
+                "dark-danger-hover": "#C9454A",
+                "dark-warning": "#FACC15",
+                "dark-warning-hover": "#E3B90E",
+            },
+        },
+    },
+    plugins: [],
+};

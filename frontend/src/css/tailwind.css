@@ -1,0 +1,221 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.field-sizing-content {
+    field-sizing: content;
+}
+
+.line-clamp {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    -webkit-line-clamp: 1;
+    line-clamp: 1;
+}
+
+.scrollbar-hide {
+    -ms-overflow-style: none; /* Internet Explorer 10+ */
+    scrollbar-width: none; /* Firefox */
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+    display: none; /* Safari and Chrome */
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    margin: 0;
+}
+
+@keyframes rotate {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes float {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.animate-rotate {
+    animation: rotate 10s linear infinite;
+}
+
+.animate-float {
+    animation: float 3s ease-in-out infinite;
+}
+
+.animation-delay-2000 {
+    animation-delay: 2s;
+}
+
+/* Gradient Background Animation */
+@keyframes gradient {
+    0% {
+        background-position: 0 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0 50%;
+    }
+}
+
+.animate-gradient {
+    background-size: 200% 200%;
+    animation: gradient 5s ease infinite;
+}
+
+/* Spinner Glow Effect */
+@keyframes spin-glow {
+    0% {
+        box-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
+    }
+    50% {
+        box-shadow: 0 0 20px rgba(255, 255, 255, 1);
+    }
+    100% {
+        box-shadow: 0 0 10px rgba(255, 255, 255, 0.6);
+    }
+}
+
+.animate-spin-glow {
+    animation:
+        spin 1s linear infinite,
+        spin-glow 1s linear infinite;
+}
+
+/* Typing Animation */
+@keyframes typing {
+    0%,
+    20% {
+        content: "Loading";
+    }
+    40% {
+        content: "Loading.";
+    }
+    60% {
+        content: "Loading..";
+    }
+    100% {
+        content: "Loading...";
+    }
+}
+
+.animate-typing {
+    display: inline-block;
+    animation: typing 1.5s steps(4, end) infinite;
+}
+
+/* Blink Animation */
+@keyframes blink {
+    0%,
+    100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0;
+    }
+}
+
+.animate-blink {
+    display: inline-block;
+    animation: blink 1.5s infinite;
+}
+
+.loader {
+    aspect-ratio: 1;
+    display: grid;
+}
+.loader::before,
+.loader::after {
+    content: "";
+    grid-area: 1/1;
+    --c: no-repeat radial-gradient(farthest-side, #25b09b 92%, #0000);
+    background:
+        var(--c) 50% 0,
+        var(--c) 50% 100%,
+        var(--c) 100% 50%,
+        var(--c) 0 50%;
+    background-size: 12px 12px;
+    animation: l12 1s infinite;
+}
+.loader::before {
+    margin: 4px;
+    filter: hue-rotate(45deg);
+    background-size: 8px 8px;
+    animation-timing-function: linear;
+}
+
+@keyframes l12 {
+    100% {
+        transform: rotate(0.5turn);
+    }
+}
+
+@keyframes colorChange {
+    0%,
+    100% {
+        background-color: #146da7;
+    }
+    50% {
+        background-color: #e5e7eb;
+    }
+}
+@keyframes headerColor {
+    0%,
+    100% {
+        background-color: #165e8d;
+    }
+    50% {
+        background-color: #b14347;
+    }
+}
+@keyframes textColor {
+    0%,
+    100% {
+        color: #f9fafb;
+    }
+    50% {
+        color: #b14347;
+    }
+}
+@keyframes footerColor {
+    0%,
+    100% {
+        background-color: #99cc67;
+        color: #030712;
+    }
+    50% {
+        background-color: #9f3c40;
+        color: #f9fafb;
+    }
+}
+.animate-color-change {
+    animation: colorChange 2s infinite;
+}
+.animate-header-color {
+    animation: headerColor 2s infinite;
+}
+.animate-text-color {
+    animation: textColor 2s infinite;
+}
+.animate-footer-color {
+    animation: footerColor 2s infinite;
+}

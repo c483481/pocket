@@ -1,0 +1,119 @@
+version: "3"
+
+services:
+  # configuration backend application
+  backend:
+    build:
+      context: ./backend-node
+      dockerfile: ./Dockerfile
+    # make sure backend application build after sql, nosql, and redis
+    depends_on:
+      - postgres
+      - mongo
+      - redis
+      - minio
+    # run docker file in this folder
+    restart: always
+    # add environtment
+    env_file:
+      - .backend.env
+    deploy:
+      mode: replicated
+      replicas: 1
+    networks:
+      - app-network
+
+  # configuration frontend application
+  frontend:
+    # run docker file in this folder
+    restart: always
+    build:
+      context: ./frontend
+      dockerfile: ./Dockerfile
+    # set networks
+    deploy:
+      mode: replicated
+      replicas: 1
+    networks:
+      - app-network
+
+  # configuration postgres database
+  postgres:
+    image: "postgres:16.2-alpine"
+    deploy:
+      mode: replicated
+      replicas: 1
+    restart: always
+    env_file:
+      - .postgres.env
+    volumes:
+      - ./db-data/postgres/:/var/lib/postgresql/data/
+    networks:
+      - app-network
+
+  # configuration mongo database
+  mongo:
+    image: "mongo:6.0"
+    restart: always
+    env_file:
+      - .mongo.env
+    deploy:
+      mode: replicated
+      replicas: 1
+    volumes:
+      - ./db-data/mongo/:/data/db
+    networks:
+      - app-network
+
+  # configuration redis database
+  redis:
+    image: "redis:7-alpine"
+    restart: always
+    command:
+      [
+        "redis-server",
+        "--requirepass",
+        "redisPassword",
+        "--save",
+        "",
+        "--appendonly",
+        "no",
+      ]
+    deploy:
+      mode: replicated
+      replicas: 1
+    volumes:
+      - ./db-data/redis/:/var/lib/redis
+    networks:
+      - app-network
+
+  minio:
+    image: minio/minio:RELEASE.2025-02-03T21-03-04Z
+    restart: always
+    ports:
+      - "9001:9001"
+    volumes:
+      - ./db-data/minio/:/data
+    env_file:
+      - .minio.env
+    command: server /data --console-address ":9001"
+    networks:
+      - app-network
+
+  # nginx configuration
+  nginx:
+    image: nginx:latest
+    restart: always
+    ports:
+      - 80:80
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - backend
+      - frontend
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
