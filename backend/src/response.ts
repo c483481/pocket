@@ -54,6 +54,11 @@ export function initErrorResponse(): void {
             success: false,
             message: "Resource can't be update or delete",
         },
+        E_REQ_5: {
+            status: 400,
+            success: false,
+            message: "Not Enough Balance",
+        },
         E_REQ_8: {
             status: 400,
             success: false,

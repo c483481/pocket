@@ -8,6 +8,7 @@ const contentRoute: RouteObject[] = [
     },
     {
         path: "/dashboard",
+        lazy: () => import("@/layout/dashboard.layout"),
         children: dashboardRoutes,
     },
     {
