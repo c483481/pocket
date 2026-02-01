@@ -37,9 +37,9 @@ COPY --from=builder /app/build ./build
 # Install only production dependencies (omitting dev dependencies)
 RUN npm ci --omit=dev
 
-# make the public and private keys for JWT
-RUN openssl genpkey -algorithm RSA -out private.pem
-RUN openssl rsa -pubout -in private.pem -out public.pem 
+# Copy the public and private keys for JWT
+COPY ./private.pem ./private.pem
+COPY ./public.pem ./public.pem
 
 # Start the application directly with node
 CMD ["npm", "run", "start"]

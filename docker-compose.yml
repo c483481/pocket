@@ -4,14 +4,13 @@ services:
   # configuration backend application
   backend:
     build:
-      context: ./backend-node
+      context: ./backend
       dockerfile: ./Dockerfile
     # make sure backend application build after sql, nosql, and redis
     depends_on:
       - postgres
       - mongo
       - redis
-      - minio
     # run docker file in this folder
     restart: always
     # add environtment
@@ -84,19 +83,6 @@ services:
       replicas: 1
     volumes:
       - ./db-data/redis/:/var/lib/redis
-    networks:
-      - app-network
-
-  minio:
-    image: minio/minio:RELEASE.2025-02-03T21-03-04Z
-    restart: always
-    ports:
-      - "9001:9001"
-    volumes:
-      - ./db-data/minio/:/data
-    env_file:
-      - .minio.env
-    command: server /data --console-address ":9001"
     networks:
       - app-network
 
